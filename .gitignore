@@ -1,0 +1,16 @@
+# Build outputs & caches
+firestick-receiver/.gradle/
+firestick-receiver/build/
+firestick-receiver/app/build/
+firestick-receiver/local.properties
+firestick-receiver/.idea/
+*.iml
+
+mac-sender/.build/
+mac-sender/dist/
+mac-sender/.swiftpm/
+
+# macOS & editor artifacts
+.DS_Store
+*.swp
+*~

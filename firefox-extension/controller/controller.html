@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FireCast — Firefox Sender</title>
+  <link rel="stylesheet" href="controller.css" />
+</head>
+<body>
+  <main class="panel">
+    <header class="header">
+      <img src="../icons/icon-48.png" alt="FireCast" class="logo" width="36" height="36" />
+      <div>
+        <h1>FireCast</h1>
+        <p class="subtitle">Cast Firefox to Amazon Fire Stick</p>
+      </div>
+    </header>
+
+    <section class="card">
+      <label class="label" for="ipInput">Fire Stick IP Address</label>
+      <div class="row">
+        <input id="ipInput" type="text" placeholder="192.168.1.161" autocomplete="off" />
+        <input id="portInput" type="number" min="1" max="65535" value="8766" class="port" />
+        <button id="testBtn" type="button" class="btn-secondary">Check</button>
+      </div>
+      <p id="probeStatus" class="hint">Open FireCast on your Fire Stick to view its IP address.</p>
+    </section>
+
+    <section class="card">
+      <label class="label" for="qualitySelect">Stream Quality</label>
+      <select id="qualitySelect">
+        <option value="1080p60">1080p • 60 fps (High)</option>
+        <option value="1080p30" selected>1080p • 30 fps (Balanced)</option>
+        <option value="720p30">720p • 30 fps (Low Bandwidth)</option>
+      </select>
+      <label class="checkbox-row">
+        <input id="audioCheckbox" type="checkbox" checked />
+        <span>Request audio when supported by picker</span>
+      </label>
+    </section>
+
+    <section id="liveBanner" class="live-banner hidden">
+      <span class="live-dot"></span>
+      <div class="live-info">
+        <strong id="liveTitle">Casting to Fire Stick</strong>
+        <span id="liveMeta">WebRTC • Live</span>
+      </div>
+    </section>
+
+    <video id="previewVideo" class="preview hidden" muted playsinline autoplay></video>
+
+    <p id="errorBox" class="error hidden"></p>
+
+    <section class="actions">
+      <button id="castBtn" type="button" class="btn-primary">Choose Screen or Window to Cast</button>
+      <button id="stopBtn" type="button" class="btn-danger hidden">Stop Casting</button>
+    </section>
+
+    <p class="footer-note">Keep this compact window open (you can minimize it) while casting in Firefox.</p>
+  </main>
+
+  <script src="controller.js"></script>
+</body>
+</html>
