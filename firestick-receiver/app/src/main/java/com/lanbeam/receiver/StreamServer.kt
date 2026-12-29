@@ -1,4 +1,4 @@
-package com.firecast.receiver
+package com.lanbeam.receiver
 
 import android.util.Log
 import org.json.JSONObject
@@ -34,8 +34,8 @@ class StreamServer(
     }
 
     companion object {
-        private const val TAG = "FireCastServer"
-        private const val MAGIC = "FCST0001"
+        private const val TAG = "LanBeamServer"
+        private const val MAGIC = "LBM00001"
         private const val MAX_PACKET_BYTES = 16 * 1024 * 1024
 
         private const val PKT_VIDEO_CONFIG: Byte = 0x01
@@ -78,12 +78,12 @@ class StreamServer(
 
                     Thread({
                         handleClient(client)
-                    }, "FireCast-Client").start()
+                    }, "LanBeam-Client").start()
                 }
             } catch (e: Exception) {
                 Log.e(TAG, "Server failed on port $port", e)
             }
-        }, "FireCast-Accept").apply { start() }
+        }, "LanBeam-Accept").apply { start() }
     }
 
     fun disconnectCurrentClient() {

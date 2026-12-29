@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.firecast.receiver"
+    namespace = "com.lanbeam.receiver"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.firecast.receiver"
+        applicationId = "com.lanbeam.receiver"
         minSdk = 22
         targetSdk = 34
         versionCode = 1

@@ -1,4 +1,4 @@
-package com.firecast.receiver
+package com.lanbeam.receiver
 
 import android.content.Context
 import android.net.nsd.NsdManager
@@ -12,8 +12,8 @@ class NsdAdvertiser(
     private val port: Int,
 ) {
     companion object {
-        private const val TAG = "FireCastNsd"
-        const val SERVICE_TYPE = "_firecast._tcp."
+        private const val TAG = "LanBeamNsd"
+        const val SERVICE_TYPE = "_lanbeam._tcp."
     }
 
     private var nsdManager: NsdManager? = null
@@ -24,9 +24,9 @@ class NsdAdvertiser(
     fun deviceDisplayName(): String {
         val model = Build.MODEL?.trim().orEmpty()
         return if (model.isNotEmpty()) {
-            "FireCast ($model)"
+            "LanBeam ($model)"
         } else {
-            "FireCast TV"
+            "LanBeam TV"
         }
     }
 
@@ -34,7 +34,7 @@ class NsdAdvertiser(
         stop()
         try {
             val wifiManager = context.applicationContext.getSystemService(Context.WIFI_SERVICE) as? WifiManager
-            multicastLock = wifiManager?.createMulticastLock("FireCastMdnsLock")?.apply {
+            multicastLock = wifiManager?.createMulticastLock("LanBeamMdnsLock")?.apply {
                 setReferenceCounted(false)
                 acquire()
             }

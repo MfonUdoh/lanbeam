@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "FireCastReceiver"
+rootProject.name = "LanBeamReceiver"
 include(":app")

@@ -4,16 +4,16 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$SCRIPT_DIR"
 
-echo "Building FireCast (release)..."
+echo "Building LanBeam (release)..."
 swift build -c release
 
-BIN_PATH="$SCRIPT_DIR/.build/release/FireCast"
-APP_DIR="$SCRIPT_DIR/dist/FireCast.app"
+BIN_PATH="$SCRIPT_DIR/.build/release/LanBeam"
+APP_DIR="$SCRIPT_DIR/dist/LanBeam.app"
 
 rm -rf "$APP_DIR"
 mkdir -p "$APP_DIR/Contents/MacOS" "$APP_DIR/Contents/Resources"
 
-cp "$BIN_PATH" "$APP_DIR/Contents/MacOS/FireCast"
+cp "$BIN_PATH" "$APP_DIR/Contents/MacOS/LanBeam"
 
 if [ -f "$SCRIPT_DIR/assets/AppIcon.icns" ]; then
     cp "$SCRIPT_DIR/assets/AppIcon.icns" "$APP_DIR/Contents/Resources/AppIcon.icns"
@@ -27,15 +27,15 @@ cat > "$APP_DIR/Contents/Info.plist" << 'EOF'
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleExecutable</key>
-    <string>FireCast</string>
+    <string>LanBeam</string>
     <key>CFBundleIconFile</key>
     <string>AppIcon</string>
     <key>CFBundleIdentifier</key>
-    <string>com.firecast.sender</string>
+    <string>com.lanbeam.sender</string>
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
     <key>CFBundleName</key>
-    <string>FireCast</string>
+    <string>LanBeam</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
@@ -47,10 +47,10 @@ cat > "$APP_DIR/Contents/Info.plist" << 'EOF'
     <key>NSHighResolutionCapable</key>
     <true/>
     <key>NSLocalNetworkUsageDescription</key>
-    <string>FireCast discovers and streams your screen to Amazon Fire TV Stick receivers on your local Wi-Fi network.</string>
+    <string>LanBeam discovers and streams your screen to Amazon Fire TV Stick receivers on your local Wi-Fi network.</string>
     <key>NSBonjourServices</key>
     <array>
-        <string>_firecast._tcp</string>
+        <string>_lanbeam._tcp</string>
     </array>
 </dict>
 </plist>

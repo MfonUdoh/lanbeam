@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 
 @main
-struct FireCastApp: App {
+struct LanBeamApp: App {
     @StateObject private var browser = BonjourBrowser()
     @StateObject private var streamer = ScreenStreamer()
 
@@ -11,7 +11,7 @@ struct FireCastApp: App {
     }
 
     var body: some Scene {
-        WindowGroup("FireCast") {
+        WindowGroup("LanBeam") {
             ContentView(browser: browser, streamer: streamer)
                 .onAppear {
                     browser.start()
@@ -51,10 +51,10 @@ struct FireCastApp: App {
                     }
                 }
                 Divider()
-                Button("Open FireCast Window") {
+                Button("Open LanBeam Window") {
                     NSApp.activate(ignoringOtherApps: true)
                 }
-                Button("Quit FireCast") {
+                Button("Quit LanBeam") {
                     Task {
                         await streamer.stopCasting()
                         NSApp.terminate(nil)

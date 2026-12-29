@@ -1,4 +1,4 @@
-package com.firecast.receiver
+package com.lanbeam.receiver
 
 import android.annotation.SuppressLint
 import android.os.Build
@@ -31,7 +31,7 @@ import java.util.concurrent.atomic.AtomicInteger
 class MainActivity : AppCompatActivity(), SurfaceHolder.Callback, StreamServer.Listener {
 
     companion object {
-        private const val TAG = "FireCastMain"
+        private const val TAG = "LanBeamMain"
         const val LISTEN_PORT = 8765
         const val WEB_PORT = 8766
     }
@@ -143,7 +143,7 @@ class MainActivity : AppCompatActivity(), SurfaceHolder.Callback, StreamServer.L
                 Log.i(TAG, "Embedded WebRTC receiver page loaded")
             }
         }
-        webReceiverView.addJavascriptInterface(WebBridge(), "FireCastBridge")
+        webReceiverView.addJavascriptInterface(WebBridge(), "LanBeamBridge")
     }
 
     private fun dispatchOfferToWebView(sdp: String, senderName: String): CompletableFuture<String> {
@@ -161,7 +161,7 @@ class MainActivity : AppCompatActivity(), SurfaceHolder.Callback, StreamServer.L
             }
             val quotedSdp = JSONObject.quote(sdp)
             val quotedName = JSONObject.quote(senderName)
-            val js = "window.firecastHandleOffer && window.firecastHandleOffer($reqId, $quotedSdp, $quotedName);"
+            val js = "window.lanbeamHandleOffer && window.lanbeamHandleOffer($reqId, $quotedSdp, $quotedName);"
             webReceiverView.evaluateJavascript(js, null)
         }
 
@@ -169,7 +169,7 @@ class MainActivity : AppCompatActivity(), SurfaceHolder.Callback, StreamServer.L
     }
 
     private fun stopBrowserCast() {
-        webReceiverView.evaluateJavascript("window.firecastStop && window.firecastStop();", null)
+        webReceiverView.evaluateJavascript("window.lanbeamStop && window.lanbeamStop();", null)
         if (activeMode == CastMode.BROWSER_WEBRTC) {
             activeMode = CastMode.NONE
             webReceiverView.visibility = View.GONE

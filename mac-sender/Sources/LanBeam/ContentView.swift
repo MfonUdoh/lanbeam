@@ -8,7 +8,7 @@ struct ContentView: View {
     @AppStorage("manualPort") private var manualPort: String = "8765"
     @State private var selectedTargetID: String?
 
-    private var activeTarget: FireCastTarget? {
+    private var activeTarget: LanBeamTarget? {
         if let id = selectedTargetID,
            let match = browser.discoveredDevices.first(where: { $0.id == id }) {
             return match
@@ -61,7 +61,7 @@ struct ContentView: View {
             }
 
             VStack(alignment: .leading, spacing: 2) {
-                Text("FireCast")
+                Text("LanBeam")
                     .font(.title2.weight(.bold))
                 Text("Mirror your Mac screen to Amazon Fire Stick")
                     .font(.caption)
@@ -88,7 +88,7 @@ struct ContentView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text("Screen Recording Permission Required")
                     .font(.caption.weight(.semibold))
-                Text("Allow FireCast in Privacy & Security, then refresh.")
+                Text("Allow LanBeam in Privacy & Security, then refresh.")
                     .font(.caption2)
                     .foregroundStyle(.secondary)
             }
@@ -120,7 +120,7 @@ struct ContentView: View {
             }
 
             if browser.discoveredDevices.isEmpty {
-                Text("No Fire Sticks discovered yet. Open FireCast on your Fire Stick, or enter its IP below.")
+                Text("No Fire Sticks discovered yet. Open LanBeam on your Fire Stick, or enter its IP below.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .padding(10)
@@ -269,7 +269,7 @@ struct ContentView: View {
         }
     }
 
-    private var nullLabel: FireCastTarget? { nil }
+    private var nullLabel: LanBeamTarget? { nil }
 
     private var formattedStats: String {
         let mins = streamer.stats.elapsedSeconds / 60

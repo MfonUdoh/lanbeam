@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "FireCast — Cast to Fire Stick",
+  "name": "LanBeam — Cast to Fire Stick",
   "version": "1.0.0",
   "description": "Cast any Chrome tab, window, or screen with audio directly to your Amazon Fire TV Stick over local Wi-Fi.",
   "icons": {
@@ -9,7 +9,7 @@
     "128": "icons/icon-128.png"
   },
   "action": {
-    "default_title": "FireCast — Cast to Fire Stick",
+    "default_title": "LanBeam — Cast to Fire Stick",
     "default_popup": "popup/popup.html",
     "default_icon": {
       "16": "icons/icon-16.png",

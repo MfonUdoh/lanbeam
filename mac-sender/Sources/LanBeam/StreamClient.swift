@@ -20,7 +20,7 @@ struct HandshakeConfig: Codable {
 }
 
 final class StreamClient {
-    private let queue = DispatchQueue(label: "com.firecast.stream.net")
+    private let queue = DispatchQueue(label: "com.lanbeam.stream.net")
     private var connection: NWConnection?
     private var keepaliveTimer: DispatchSourceTimer?
     private var inFlightPackets = 0
@@ -141,7 +141,7 @@ final class StreamClient {
         }
 
         var packet = Data(capacity: 12 + jsonData.count)
-        packet.append(contentsOf: "FCST0001".utf8)
+        packet.append(contentsOf: "LBM00001".utf8)
         var lenBE = UInt32(jsonData.count).bigEndian
         withUnsafeBytes(of: &lenBE) { packet.append(contentsOf: $0) }
         packet.append(jsonData)

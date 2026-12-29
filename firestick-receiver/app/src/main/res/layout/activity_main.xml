@@ -50,7 +50,7 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif-medium"
                 android:letterSpacing="0.06"
-                android:text="FIRECAST RECEIVER"
+                android:text="LANBEAM RECEIVER"
                 android:textColor="#FF7A1A"
                 android:textSize="22sp" />
         </LinearLayout>

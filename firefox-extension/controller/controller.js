@@ -177,7 +177,7 @@ async function startCasting() {
   try {
     const probe = await probeReceiver(ip, port);
     if (!probe.ok) {
-      throw new Error(`Cannot reach Fire Stick at ${ip}:${port} (${probe.error}). Make sure FireCast is open on your TV.`);
+      throw new Error(`Cannot reach Fire Stick at ${ip}:${port} (${probe.error}). Make sure LanBeam is open on your TV.`);
     }
 
     const preset = QUALITY_PRESETS[quality] || QUALITY_PRESETS['1080p30'];
@@ -298,7 +298,7 @@ testBtn.addEventListener('click', async () => {
   probeStatus.className = 'hint';
   const res = await probeReceiver(ip, port);
   if (res.ok) {
-    probeStatus.textContent = `Ready: ${res.info?.name || 'FireCast Receiver'} (${ip}:${port})`;
+    probeStatus.textContent = `Ready: ${res.info?.name || 'LanBeam Receiver'} (${ip}:${port})`;
     probeStatus.className = 'hint ok';
   } else {
     probeStatus.textContent = `Unreachable: ${res.error}`;

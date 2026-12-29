@@ -2,17 +2,17 @@
 import PackageDescription
 
 let package = Package(
-    name: "FireCast",
+    name: "LanBeam",
     platforms: [
         .macOS(.v13)
     ],
     products: [
-        .executable(name: "FireCast", targets: ["FireCast"])
+        .executable(name: "LanBeam", targets: ["LanBeam"])
     ],
     targets: [
         .executableTarget(
-            name: "FireCast",
-            path: "Sources/FireCast",
+            name: "LanBeam",
+            path: "Sources/LanBeam",
             linkerSettings: [
                 .linkedFramework("ScreenCaptureKit"),
                 .linkedFramework("VideoToolbox"),

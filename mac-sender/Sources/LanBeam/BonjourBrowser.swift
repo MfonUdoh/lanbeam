@@ -3,15 +3,15 @@ import Network
 
 @MainActor
 final class BonjourBrowser: ObservableObject {
-    @Published private(set) var discoveredDevices: [FireCastTarget] = []
+    @Published private(set) var discoveredDevices: [LanBeamTarget] = []
     @Published private(set) var isSearching: Bool = false
 
     private var browser: NWBrowser?
-    private let queue = DispatchQueue(label: "com.firecast.bonjour")
+    private let queue = DispatchQueue(label: "com.lanbeam.bonjour")
 
     func start() {
         stop()
-        let descriptor = NWBrowser.Descriptor.bonjour(type: "_firecast._tcp", domain: nil)
+        let descriptor = NWBrowser.Descriptor.bonjour(type: "_lanbeam._tcp", domain: nil)
         let params = NWParameters()
         params.includePeerToPeer = true
 
@@ -30,7 +30,7 @@ final class BonjourBrowser: ObservableObject {
         }
 
         browser.browseResultsChangedHandler = { [weak self] results, _ in
-            var devices: [FireCastTarget] = []
+            var devices: [LanBeamTarget] = []
             for result in results {
                 if case let .service(name, _, _, _) = result.endpoint {
                     devices.append(.bonjour(name: name, endpoint: result.endpoint))

@@ -101,7 +101,7 @@ async function startTabCast({ ip, port, quality }) {
 
     const probe = await testConnection(ip, port);
     if (!probe.ok) {
-      throw new Error(`Cannot reach Fire Stick at ${ip}:${port} (${probe.error}). Make sure FireCast is open on your TV.`);
+      throw new Error(`Cannot reach Fire Stick at ${ip}:${port} (${probe.error}). Make sure LanBeam is open on your TV.`);
     }
 
     const streamId = await chrome.tabCapture.getMediaStreamId({ targetTabId: tab.id });
@@ -170,7 +170,7 @@ async function startDesktopCast({ ip, port, quality }) {
 
     const probe = await testConnection(ip, port);
     if (!probe.ok) {
-      throw new Error(`Cannot reach Fire Stick at ${ip}:${port} (${probe.error}). Make sure FireCast is open on your TV.`);
+      throw new Error(`Cannot reach Fire Stick at ${ip}:${port} (${probe.error}). Make sure LanBeam is open on your TV.`);
     }
 
     const selection = await new Promise((resolve) => {

@@ -1,4 +1,4 @@
-package com.firecast.receiver
+package com.lanbeam.receiver
 
 import android.util.Log
 import org.json.JSONObject
@@ -22,7 +22,7 @@ class WebSignalingServer(
     private val onStopRequested: () -> Unit,
 ) {
     companion object {
-        private const val TAG = "FireCastWeb"
+        private const val TAG = "LanBeamWeb"
         private val MDNS_CANDIDATE_REGEX = Regex("""[a-zA-Z0-9-]+\.local\b""")
     }
 
@@ -51,12 +51,12 @@ class WebSignalingServer(
                     }
                     Thread({
                         handleHttpClient(client)
-                    }, "FireCast-Http").start()
+                    }, "LanBeam-Http").start()
                 }
             } catch (e: Exception) {
                 Log.e(TAG, "HTTP signaling server failed on port $port", e)
             }
-        }, "FireCast-HttpAccept").apply { start() }
+        }, "LanBeam-HttpAccept").apply { start() }
     }
 
     fun stop() {
@@ -117,7 +117,7 @@ class WebSignalingServer(
 
                 method == "GET" && path == "/info" -> {
                     val info = JSONObject().apply {
-                        put("app", "FireCast")
+                        put("app", "LanBeam")
                         put("name", deviceNameProvider())
                         put("ip", lanIpProvider() ?: "")
                         put("tcpPort", MainActivity.LISTEN_PORT)
@@ -261,7 +261,7 @@ private const val RECEIVER_HTML = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>FireCast WebRTC Receiver</title>
+<title>LanBeam WebRTC Receiver</title>
 <style>
   html, body {
     margin: 0;
@@ -311,16 +311,16 @@ private const val RECEIVER_HTML = """<!DOCTYPE html>
       try { video.srcObject.getTracks().forEach(t => t.stop()); } catch (_) {}
       video.srcObject = null;
     }
-    if (notifyNative && window.FireCastBridge) {
-      window.FireCastBridge.onWebRtcDisconnected('Stream ended');
+    if (notifyNative && window.LanBeamBridge) {
+      window.LanBeamBridge.onWebRtcDisconnected('Stream ended');
     }
   }
 
-  window.firecastStop = function () {
+  window.lanbeamStop = function () {
     closePeer(false);
   };
 
-  window.firecastHandleOffer = async function (requestId, offerSdp, senderName) {
+  window.lanbeamHandleOffer = async function (requestId, offerSdp, senderName) {
     try {
       closePeer(false);
 
@@ -344,8 +344,8 @@ private const val RECEIVER_HTML = """<!DOCTYPE html>
         const s = peer.iceConnectionState;
         const c = peer.connectionState;
         if (s === 'connected' || s === 'completed' || c === 'connected') {
-          if (window.FireCastBridge) {
-            window.FireCastBridge.onWebRtcConnected(senderName || 'Browser');
+          if (window.LanBeamBridge) {
+            window.LanBeamBridge.onWebRtcConnected(senderName || 'Browser');
           }
           startStats(peer);
         } else if (s === 'disconnected' || s === 'failed' || s === 'closed' || c === 'failed' || c === 'closed') {
@@ -383,12 +383,12 @@ private const val RECEIVER_HTML = """<!DOCTYPE html>
       });
 
       const localSdp = peer.localDescription ? peer.localDescription.sdp : answer.sdp;
-      if (window.FireCastBridge) {
-        window.FireCastBridge.onWebRtcAnswer(requestId, localSdp, '');
+      if (window.LanBeamBridge) {
+        window.LanBeamBridge.onWebRtcAnswer(requestId, localSdp, '');
       }
     } catch (err) {
-      if (window.FireCastBridge) {
-        window.FireCastBridge.onWebRtcAnswer(requestId, '', String(err && err.message ? err.message : err));
+      if (window.LanBeamBridge) {
+        window.LanBeamBridge.onWebRtcAnswer(requestId, '', String(err && err.message ? err.message : err));
       }
     }
   };
@@ -411,8 +411,8 @@ private const val RECEIVER_HTML = """<!DOCTYPE html>
             }
             lastBytes = r.bytesReceived || 0;
             lastTs = r.timestamp || 0;
-            if (window.FireCastBridge && w > 0 && h > 0) {
-              window.FireCastBridge.onWebRtcStats(w, h, fps, mbps);
+            if (window.LanBeamBridge && w > 0 && h > 0) {
+              window.LanBeamBridge.onWebRtcStats(w, h, fps, mbps);
             }
           }
         });

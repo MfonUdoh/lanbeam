@@ -20,8 +20,8 @@ final class ScreenStreamer: NSObject, ObservableObject {
     private var elapsedTimer: Timer?
     private var streamStartDate: Date?
 
-    private let videoQueue = DispatchQueue(label: "com.firecast.capture.video", qos: .userInteractive)
-    private let audioQueue = DispatchQueue(label: "com.firecast.capture.audio", qos: .userInteractive)
+    private let videoQueue = DispatchQueue(label: "com.lanbeam.capture.video", qos: .userInteractive)
+    private let audioQueue = DispatchQueue(label: "com.lanbeam.capture.audio", qos: .userInteractive)
 
     func refreshDisplays() async {
         do {
@@ -44,7 +44,7 @@ final class ScreenStreamer: NSObject, ObservableObject {
         }
     }
 
-    func startCasting(to target: FireCastTarget) async {
+    func startCasting(to target: LanBeamTarget) async {
         guard !state.isBusy else { return }
 
         if displays.isEmpty {

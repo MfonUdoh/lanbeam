@@ -51,7 +51,7 @@ final class VideoEncoder {
 
         guard status == noErr, let session = newSession else {
             throw NSError(
-                domain: "FireCast.VideoEncoder",
+                domain: "LanBeam.VideoEncoder",
                 code: Int(status),
                 userInfo: [NSLocalizedDescriptionKey: "Failed to create H.264 encoder (OSStatus \(status))"]
             )

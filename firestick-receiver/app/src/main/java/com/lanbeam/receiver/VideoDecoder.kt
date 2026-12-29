@@ -1,4 +1,4 @@
-package com.firecast.receiver
+package com.lanbeam.receiver
 
 import android.media.MediaCodec
 import android.media.MediaFormat
@@ -11,7 +11,7 @@ class VideoDecoder(
     private val onVideoSizeChanged: (width: Int, height: Int) -> Unit,
 ) {
     companion object {
-        private const val TAG = "FireCastVideo"
+        private const val TAG = "LanBeamVideo"
         private const val MIME_AVC = MediaFormat.MIMETYPE_VIDEO_AVC
     }
 
@@ -127,7 +127,7 @@ class VideoDecoder(
 
             outputThread = Thread({
                 drainLoop(decoder)
-            }, "FireCast-VideoOut").apply { start() }
+            }, "LanBeam-VideoOut").apply { start() }
 
             Log.i(TAG, "Hardware H.264 decoder started (${width}x${height})")
         } catch (e: Exception) {

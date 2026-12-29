@@ -2,7 +2,7 @@ import Foundation
 import Network
 import ScreenCaptureKit
 
-enum FireCastTarget: Identifiable, Hashable {
+enum LanBeamTarget: Identifiable, Hashable {
     case bonjour(name: String, endpoint: NWEndpoint)
     case manual(host: String, port: UInt16)
 

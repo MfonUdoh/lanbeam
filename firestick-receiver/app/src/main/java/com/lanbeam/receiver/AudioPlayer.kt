@@ -1,4 +1,4 @@
-package com.firecast.receiver
+package com.lanbeam.receiver
 
 import android.media.AudioAttributes
 import android.media.AudioFormat
@@ -12,7 +12,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 
 class AudioPlayer {
     companion object {
-        private const val TAG = "FireCastAudio"
+        private const val TAG = "LanBeamAudio"
         private const val MAX_QUEUED_CHUNKS = 8
     }
 
@@ -99,7 +99,7 @@ class AudioPlayer {
                     Log.w(TAG, "Audio write failed: ${e.message}")
                 }
             }
-        }, "FireCast-Audio").apply { start() }
+        }, "LanBeam-Audio").apply { start() }
     }
 
     fun enqueue(pcmBytes: ByteArray) {

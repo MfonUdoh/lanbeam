@@ -97,11 +97,11 @@ async function runProbe() {
 
   const res = await chrome.runtime.sendMessage({ type: 'TEST_CONNECTION', ip, port });
   if (res?.ok) {
-    const name = res.info?.name || 'FireCast Receiver';
+    const name = res.info?.name || 'LanBeam Receiver';
     probeStatus.textContent = `Ready: ${name} (${ip}:${port})`;
     probeStatus.className = 'hint ok';
   } else {
-    probeStatus.textContent = `Unreachable: ${res?.error || 'Check IP and make sure FireCast is open on TV.'}`;
+    probeStatus.textContent = `Unreachable: ${res?.error || 'Check IP and make sure LanBeam is open on TV.'}`;
     probeStatus.className = 'hint bad';
   }
 }
